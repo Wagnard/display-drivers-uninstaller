@@ -2945,6 +2945,10 @@ child.Contains("HydraVision\") Then
                             If String.IsNullOrWhiteSpace(child) Then Continue For
                             If Not StrContainsAny(child, True, "Chipset_Software") Then
                                 Delete(child)
+                            ElseIf _fileIo.CountFiles(child, "*", False) = 0 AndAlso
+                                   _fileIo.GetDirectories(child).All(Function(d) DirLeaf(d).Equals("\Logs", StringComparison.OrdinalIgnoreCase)) Then
+                                'Empty or only its install log left.
+                                Delete(child)
                             End If
                         Next
                         If _fileIo.CountDirectories(filePath) = 0 Then

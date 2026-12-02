@@ -15,6 +15,9 @@
 !define PRODUCT_DESCRIPTION     "${PRODUCT_NAME} installer"
 !define SOURCE_PATH             "C:\Users\ghisl\Desktop\DDU\DDU v${PRODUCT_VERSION}"
 
+; Sign uninst.exe before it is packed into the setup
+!uninstfinalize '"C:\Program Files (x86)\Microsoft SDKs\ClickOnce\SignTool\signtool.exe" sign /a /tr http://timestamp.digicert.com /td sha256 /fd sha256 /n Wagnardsoft "%1"' = 0
+
 ; MUI 1.67 compatible ------
 !include "MUI2.nsh"
 !include "x64.nsh"
